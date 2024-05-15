@@ -1,4 +1,4 @@
-# Welcome to the six-devops-training -Part One
+# Welcome to the six-devops-training 
 ## Create and use an NFS Docker volume
 
 1. `docker volume create --driver local --opt type=nfs --opt o=addr=192.168.1.11,rw --opt device=:/volume1/datas shakibi`
@@ -27,3 +27,13 @@
         "Scope": "local"
     }
 ]
+
+
+***
+## Install Portainer
+
+1. `docker run -d -p 8000:8000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ee:latest`
+
+2. `docker ps`
+
+3. `https://localhost:9443`
